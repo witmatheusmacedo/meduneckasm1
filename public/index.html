@@ -1,0 +1,498 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css">
+  <!-- SEO básico -->
+  <title>Tartarugas marinhas — Guardiãs do oceano</title>
+  <meta name="description" content="Conheça as tartarugas marinhas, por que são importantes para o oceano e como a tecnologia pode ajudar a protegê-las." />
+
+  <!-- Paleta marinha / tartaruga -->
+  <style>
+    :root {
+      --sea-dark: #021827;
+      --sea-mid: #043b4f;
+      --sea-light: #0ba6b9;
+      --sea-soft: #0f8093;
+      --turtle-green: #63d494;
+      --shell-brown: #2f5b4a;
+      --sand: #f5f0df;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #063149 0%, #02101c 55%, #01070a 100%);
+      color: #f4fbff;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    header {
+      background: linear-gradient(90deg, rgba(2,19,33,0.95), rgba(5,57,77,0.95));
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(10px);
+    }
+
+    header .brand strong {
+      color: var(--turtle-green);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+    }
+
+    header .nav-links a {
+      color: #cdefff;
+    }
+
+    header .nav-links a:hover {
+      color: var(--turtle-green);
+    }
+
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2.75rem;
+      padding: 3.5rem 0 3rem;
+    }
+
+    .hero-text {
+      flex: 1 1 320px;
+      min-width: 0;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.25rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(3, 98, 122, 0.45);
+      border: 1px solid rgba(99, 212, 148, 0.4);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #e3fffb;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-badge span {
+      font-size: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 3.1vw, 2.8rem);
+      line-height: 1.05;
+      margin: 0 0 0.4rem;
+    }
+
+    .hero h1 span {
+      color: var(--turtle-green);
+    }
+
+    .hero h2 {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #c2f4ff;
+      margin: 0 0 0.85rem;
+    }
+
+    .hero p {
+      font-size: 0.95rem;
+      color: #e2f7ff;
+      max-width: 34rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      border-radius: 999px;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--turtle-green), #7be2ff);
+      color: #022024;
+      box-shadow: 0 10px 25px rgba(5, 158, 190, 0.45);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
+      box-shadow: 0 14px 32px rgba(5, 158, 190, 0.6);
+    }
+
+    .btn.ghost {
+      background: transparent;
+      color: #e6fbff;
+      border: 1px solid rgba(196, 246, 255, 0.5);
+      box-shadow: none;
+    }
+
+    .btn.ghost:hover {
+      background: rgba(4, 87, 110, 0.7);
+      box-shadow: 0 10px 22px rgba(1, 32, 40, 0.6);
+    }
+
+    .hero-media {
+      flex: 0 1 360px;
+      max-width: 420px;
+      position: relative;
+      margin-inline: auto;
+    }
+
+    .hero-media::before,
+    .hero-media::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(18px);
+      opacity: 0.8;
+      z-index: -1;
+    }
+
+    .hero-media::before {
+      width: 130%;
+      height: 60%;
+      left: -10%;
+      bottom: -10%;
+      background: radial-gradient(circle at 10% 0%, rgba(11,166,185,0.9), transparent 60%);
+    }
+
+    .hero-media::after {
+      width: 70%;
+      height: 55%;
+      right: -8%;
+      top: -4%;
+      background: radial-gradient(circle at 90% 0%, rgba(99,212,148,0.9), transparent 60%);
+    }
+
+    .hero-media img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      border-radius: 24px;
+      border: 3px solid rgba(191, 252, 221, 0.7);
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.7),
+        0 0 0 1px rgba(2, 41, 49, 0.9);
+    }
+
+    .hero-tag {
+      position: absolute;
+      left: 10px;
+      bottom: 10px;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(3, 42, 56, 0.92);
+      border: 1px solid rgba(191, 252, 221, 0.6);
+      font-size: 0.7rem;
+      color: #e9fff6;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-tag span {
+      font-size: 0.9rem;
+    }
+
+    section.fade-in {
+      background: rgba(0, 22, 34, 0.85);
+      border-radius: 20px;
+      padding: 1.75rem 1.5rem 2rem;
+      margin-bottom: 1.8rem;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(140, 229, 255, 0.08);
+    }
+
+    section.fade-in header h2 {
+      color: var(--turtle-green);
+    }
+
+    .gallery figure {
+      background: radial-gradient(circle at top, rgba(10, 110, 139, 0.5), rgba(1, 15, 23, 0.95));
+      border-radius: 16px;
+      padding: 0.65rem;
+      border: 1px solid rgba(134, 225, 255, 0.16);
+    }
+
+    .gallery img {
+      border-radius: 12px;
+      object-fit: cover;
+    }
+
+    .gallery figcaption {
+      color: #d6faff;
+    }
+
+    footer {
+      color: #9dc9d7;
+    }
+
+    footer a {
+      color: var(--turtle-green);
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        padding-top: 2.5rem;
+      }
+      .hero-media {
+        order: -1;
+      }
+    }
+  </style>
+
+  <!-- Bibliotecas -->
+  <script defer src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.8.0/dist/tf.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header role="banner">
+    <div class="wrap">
+      <nav aria-label="Navegação principal">
+        <div class="brand" aria-label="Marca da página">
+          <span aria-hidden="true"></span>
+          <strong>Mar Profundo</strong>
+        </div>
+
+        <div class="nav-links" role="navigation">
+          <a href="#curiosidades">Curiosidades</a>
+          <a href="#fatos">Fatos</a>
+          <a href="#galeria">Galeria</a>
+          <a href="#faq">FAQ</a>
+        </div>
+
+        <div class="controls">
+          <button id="toggleTheme" class="btn ghost" aria-pressed="false" aria-label="Alternar modo claro e escuro">🌙</button>
+          <!-- Botão de abrir chatbot escondido (mantido para não quebrar JS) -->
+          <button id="btnAbrirChatbot" class="btn" aria-label="Abrir chatbot" style="display:none;">Abrir Chatbot</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" class="wrap" role="main">
+    <!-- HERO -->
+    <section class="hero fade-in" aria-labelledby="titulo-hero">
+      <div class="hero-text">
+        <p class="hero-badge">
+          <span>🐢</span>
+          Guardiãs do oceano
+        </p>
+        <h1 id="titulo-hero"><span>Tartarugas marinhas</span></h1>
+        <h2>Guardando o mar, uma tartaruga por vez.</h2>
+        <p>Este projeto apresenta curiosidades, fatos científicos e recursos interativos sobre tartarugas marinhas, mostrando por que são importantes para o equilíbrio dos oceanos.</p>
+
+        <div class="actions" role="group" aria-label="Ações principais">
+          <!-- Botão obrigatório: Reconhecimento Facial -->
+          <button id="abrirIA" class="btn">Reconhecimento Facial</button>
+
+          <!-- Botão de abrir chatbot escondido no hero -->
+          <button id="btnAbrirChatbotHero" class="btn ghost" aria-label="Abrir chatbot" style="display:none;">
+            Abrir Chatbot
+          </button>
+        </div>
+      </div>
+
+      <div class="hero-media" aria-hidden="false">
+        <img
+          src="https://images.pexels.com/photos/847393/pexels-photo-847393.jpeg?auto=compress&cs=tinysrgb&w=1200"
+          alt="Tartaruga marinha nadando em um mar azul, com raios de luz atravessando a água"
+        />
+        <div class="hero-tag">
+          <span>🐢</span>
+          Tartaruga marinha em seu habitat
+        </div>
+      </div>
+    </section>
+
+    <!-- CURIOSIDADES -->
+    <section id="curiosidades" aria-labelledby="titulo-curiosidades" class="fade-in">
+      <header>
+        <h2 id="titulo-curiosidades">Curiosidades</h2>
+        <p>Descobertas rápidas sobre tartarugas marinhas e o fundo do mar.</p>
+      </header>
+      <ul class="facts-list" role="list">
+        <li><div class="text">Sexo depende da temperatura: a temperatura da areia do ninho determina o sexo dos filhotes.</div></li>
+        <li><div class="text">Longevas: algumas espécies de tartarugas marinhas podem viver mais de 60 anos, com algumas chegando a viver até 100 anos ou mais.</div></li>
+        <li><div class="text">Navegação magnética: as tartarugas marinhas fêmeas retornam à mesma praia onde nasceram.</div></li>
+        <li><div class="text">Poucas espécies: existem apenas sete espécies de tartarugas marinhas no mundo.</div></li>
+        <li><div class="text">A maior, mas diferente: a tartaruga-de-couro é a maior espécie de tartaruga marinha, e se distingue por não ter um casco ósseo rígido.</div></li>
+      </ul>
+    </section>
+
+    <!-- FATOS/CIÊNCIA -->
+    <section id="fatos" aria-labelledby="titulo-fatos" class="fade-in">
+      <header>
+        <h2 id="titulo-fatos">Fatos e Ciência</h2>
+        <p>Três pontos científicos para entender melhor.</p>
+      </header>
+      <div class="cards" role="list">
+        <article class="card" aria-label="Fato científico 1" role="listitem">
+          <h3>GPS interno</h3>
+          <p>Elas migram milhares de quilômetros e usam o campo magnético da Terra como um "GPS" natural para se orientarem.</p>
+        </article>
+
+        <article class="card" aria-label="Fato científico 2" role="listitem">
+          <h3>Determinação do sexo pela temperatura</h3>
+          <p>A temperatura da areia no ninho, onde os ovos são depositados, define se os filhotes serão machos ou fêmeas.</p>
+        </article>
+
+        <article class="card" aria-label="Fato científico 3" role="listitem">
+          <h3>Dieta variada</h3>
+          <p>A dieta das tartarugas marinhas varia bastante. Algumas espécies, como a tartaruga-de-pente, são carnívoras, enquanto outras podem ser herbívoras ou onívoras.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- GALERIA -->
+    <section id="galeria" aria-labelledby="titulo-galeria" class="fade-in">
+      <header>
+        <h2 id="titulo-galeria">Galeria</h2>
+        <p>Imagens relacionadas ao tema com pequenas legendas.</p>
+      </header>
+
+      <div class="gallery" role="list">
+        <figure role="listitem">
+          <img src="https://s2.glbimg.com/WtnyIfU7OaxWT7OnKfcUrV7BMWI=/e.glbimg.com/og/ed/f/original/2017/09/22/hawksbill_sea_turtle_carey_de_concha_5840602412.jpg" alt="Foto 1 relacionada a tartarugas marinhas" />
+          <figcaption>Tartaruga marinha nadando.</figcaption>
+        </figure>
+        <figure role="listitem">
+          <img src="https://ichef.bbci.co.uk/ace/ws/640/cpsprodpb/106BF/production/_127336276_leatherbackseaturtle.jpg.webp" alt="Foto 2 relacionada a tartarugas marinhas" />
+          <figcaption>Tartaruga marinha na areia.</figcaption>
+        </figure>
+        <!-- resto da galeria pode ser mantido pelos alunos aqui -->
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" aria-labelledby="titulo-faq" class="fade-in">
+      <header>
+        <h2 id="titulo-faq">Perguntas Frequentes</h2>
+        <p>Respostas rápidas sobre o projeto e o tema.</p>
+      </header>
+
+      <div class="faq">
+        <details>
+          <summary>1) Quantos anos as tartarugas marinhas vivem?</summary>
+          <p>As tartarugas marinhas vivem geralmente entre 50 e 70 anos, mas a longevidade varia muito entre as espécies, com algumas podendo viver mais de 100 anos.</p>
+        </details>
+        <details>
+          <summary>Posso reutilizar estas imagens?</summary>
+          <p>Verifique os <a href="#creditos">créditos/fontes</a> para condições de uso e licenças.</p>
+        </details>
+        <details>
+          <summary>Como será o reconhecimento facial integrado?</summary>
+          <p>Futuramente via ESP32-CAM/IA, com processamento local e/ou em nuvem (apenas demonstração por enquanto).</p>
+        </details>
+        <details>
+          <summary>Onde encontro materiais adicionais?</summary>
+          <p>Use os links na seção de <a href="#creditos">Créditos/Fontes</a>.</p>
+        </details>
+        <details>
+          <summary>Há suporte a modo claro/escuro?</summary>
+          <p>Sim, use o botão no topo para alternar.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section id="cta-final" aria-labelledby="titulo-cta" class="fade-in">
+      <header>
+        <h2 id="titulo-cta">Continue explorando</h2>
+        <p>Escolha um caminho para aprender ainda mais.</p>
+      </header>
+      <div class="cta" role="group" aria-label="Call to Action">
+        <a href="#fatos">Aprender mais</a>
+        <a href="#galeria">Ver imagens</a>
+        <a href="#creditos">Baixar material &amp; Fontes</a>
+      </div>
+    </section>
+
+    <!-- CRÉDITOS/FONTES -->
+    <section id="creditos" aria-labelledby="titulo-creditos" class="fade-in">
+      <header>
+        <h2 id="titulo-creditos">Créditos e Fontes</h2>
+        <p>Referências utilizadas neste projeto.</p>
+      </header>
+      <article>
+        <p>Dados e curiosidades adaptados de materiais educacionais sobre tartarugas marinhas (ONGs ambientais, projetos de conservação marinha e artigos de divulgação científica).</p>
+      </article>
+    </section>
+  </main>
+
+  <!-- Painel do Chatbot (Aside fixo) -->
+  <aside id="chatPane" role="complementary" aria-label="Painel do chatbot" aria-hidden="true">
+    <div class="chat-header">
+      <strong>Chatbot Demonstrativo</strong>
+      <div></div>
+    </div>
+    <div class="chat-body" id="chatHistory" aria-live="polite">
+      <div class="msg bot">Olá! Sou um protótipo de chatbot. Como posso ajudar sobre tartarugas marinhas?</div>
+      <div class="msg user">Quero saber curiosidades rápidas.</div>
+      <div class="msg bot">Veja a seção “Curiosidades” ou pergunte algo específico!</div>
+    </div>
+    <form class="chat-input" id="chatForm" aria-label="Entrada de mensagem do chatbot">
+      <input id="chatText" type="text" name="q" placeholder="Digite sua mensagem..." aria-label="Escreva sua mensagem" />
+      <button class="icon-btn" type="submit" aria-label="Enviar mensagem">➤</button>
+    </form>
+  </aside>
+
+  <footer class="wrap" role="contentinfo">
+    <p>&copy; <span id="ano"></span> | Projeto: Tartarugas marinhas — <a href="#topo" id="backToTop">Voltar ao topo</a></p>
+  </footer>
+
+  <script src="script.js"></script>
+
+  <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
+
+  <!-- df-messenger com ícone temático de tartaruga -->
+  <df-messenger
+    intent="WELCOME"
+    chat-title="ECOBOT"
+    agent-id="6c106d6c-eef7-41db-92b4-5bf82848937e"
+    language-code="pt-br"
+    chat-icon="img/tartaruga-icon.png">
+  </df-messenger>
+
+  <!-- Modal da câmera -->
+  <div id="cameraModal" class="modal" aria-hidden="true" style="display:none;">
+    <div class="modal-content">
+      <button id="fecharModal" class="botao-fechar" title="Fechar">❌</button>
+      <h2 class="modal-title">Reconhecimento Facial</h2>
+      <div class="video-wrap">
+        <video id="video" autoplay muted playsinline></video>
+      </div>
+      <div class="controls">
+        <button id="tirarFoto" class="botao-foto" title="Tirar foto">📸</button>
+      </div>
+      <p id="modalStatus" class="modal-status">Aguardando...</p>
+      <canvas id="fotoCanvas" style="display:none;"></canvas>
+    </div>
+  </div>
+</body>
+</html>
